@@ -113,8 +113,6 @@ BOOL CTestCSCHeatmapCtrlDlg::OnInitDialog()
 
 	RestoreWindowPosition(&theApp, this);
 
-	m_heatmap.add_cell(5000);
-
 	return TRUE;  // 포커스를 컨트롤에 설정하지 않으면 TRUE를 반환합니다.
 }
 
@@ -208,6 +206,9 @@ void CTestCSCHeatmapCtrlDlg::OnTimer(UINT_PTR nIDEvent)
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	if (nIDEvent == timer_demo)
 	{
+		if (m_heatmap.size() == 0)
+			return;
+
 		m_heatmap.set_cell_color(random19937(0, m_heatmap.size() - 1), get_random_gcolor());
 	}
 
